@@ -7,6 +7,17 @@ def extract_audio(video_path, audio_path):
     clip.audio.write_audiofile(audio_path)
 
 def extract_frames(video_path, output_folder, frame_rate=1):
+    """Enhanced with timestamp logging"""
+    if not os.path.exists(output_folder):
+        os.makedirs(output_folder)
+
+    cap = cv2.VideoCapture(video_path)
+    fps = cap.get(cv2.CAP_PROP_FPS)
+    total_frames = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
+    
+    print(f"Extracting frames from {video_path} (FPS: {fps}, Duration: {total_frames/fps:.2f}s)")
+
+def extract_frames(video_path, output_folder, frame_rate=1):
     if not os.path.exists(output_folder):
         os.makedirs(output_folder)
 
